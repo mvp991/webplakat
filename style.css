@@ -1,4 +1,4 @@
-/* РЕЗОНАНС. Только HTML, CSS и три GIF. Макет Figma 1440 × 4419. */
+/* РЕЗОНАНС. Только HTML, CSS и три GIF. Макет Figma 1440 × 4333. */
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #000; color: #fff; }
 body { font-family: Helvetica, Arial, sans-serif; font-weight: 700; }
@@ -114,3 +114,47 @@ img { display: block; }
   .star-strip, .big-star, .ticker-track, .genre-track { animation: none; }
   .genre-track { transform: none; }
 }
+
+/* V9 — координаты нового фрейма Figma (584:4527), 1440 × 4333.
+   Масштабируются вместе с шириной окна; прежние keyframes и GIF не изменены. */
+.poster { position: relative; display: block; padding: 0; height: calc(4333 * var(--u)); }
+.poster > * { position: absolute; margin: 0; }
+.hero { left: calc(29 * var(--u)); top: calc(37 * var(--u)); width: calc(1372 * var(--u)); height: calc(752 * var(--u)); display: block; }
+.hero-photo { position: absolute; left: 0; top: 0; width: calc(970 * var(--u)); height: calc(746 * var(--u)); display: block; }
+.hero-title { position: absolute; inset: 0; padding: 0; margin: 0; display: block; line-height: 1.05; }
+.hero-title span { position: absolute; white-space: nowrap; }
+.hero-title span:nth-child(1) { left: calc(1128 * var(--u)); top: calc(-18 * var(--u)); }
+.hero-title span:nth-child(2) { left: calc(1180 * var(--u)); top: calc(343 * var(--u)); }
+.hero-title span:nth-child(3) { left: calc(1143 * var(--u)); top: calc(648 * var(--u)); }
+.star-strip { left: calc(42 * var(--u)); top: calc(819 * var(--u)); width: calc(1357 * var(--u)); }
+.styles { left: calc(45 * var(--u)); top: calc(932.59 * var(--u)); width: calc(1360 * var(--u)); height: calc(807.41 * var(--u)); display: block; }
+.styles-left { position: absolute; left: 0; top: 0; width: calc(550 * var(--u)); height: 100%; display: block; }
+.style-title { position: absolute; inset: 0 auto auto 0; width: 100%; height: calc(317.266 * var(--u)); padding: 0; cursor: default; }
+.style-default { position: absolute; inset: 0; }
+.style-default > span { position: absolute; left: calc(13 * var(--u)); white-space: nowrap; line-height: 1.15; }
+.style-default > span:nth-child(1) { top: calc(-8 * var(--u)); }
+.style-default > span:nth-child(2) { top: calc(84 * var(--u)); }
+.style-default > span:nth-child(3) { top: calc(176 * var(--u)); }
+.style-brackets { position: absolute; left: calc(290 * var(--u)); }
+.style-hover { position: absolute; inset: calc(-8 * var(--u)); width: calc(550 * var(--u)); height: calc(317.266 * var(--u)); object-fit: fill; opacity: 0; }
+/* Смена плашки без сдвига, без JS и без изменения соседних блоков. */
+.style-title:hover .style-hover, .style-title:focus-visible .style-hover { opacity: 1; }
+.style-title:hover .style-default, .style-title:focus-visible .style-default { opacity: 0; }
+.style-title:hover, .style-title:focus-visible { background: white; }
+.star-field { position: absolute; left: 0; top: calc(341.82 * var(--u)); width: 100%; height: calc(465.586 * var(--u)); }
+.genres { position: absolute; left: calc(575 * var(--u)); top: 0; width: calc(782 * var(--u)); height: 100%; display: grid; grid-template-rows: repeat(7, calc(93.314 * var(--u))); gap: calc(25.5377 * var(--u)); }
+.genre:first-child { width: calc(785 * var(--u)); }
+.genre:last-child { transform: translateX(calc(3 * var(--u))); }
+.ticker:not(.address) { left: calc(42 * var(--u)); top: calc(1776 * var(--u)); width: calc(1357 * var(--u)); }
+.morph { left: calc(47 * var(--u)); top: calc(1890 * var(--u)); width: calc(1355 * var(--u)); height: calc(721 * var(--u)); }
+.moods { left: calc(40 * var(--u)); top: calc(2647 * var(--u)); width: calc(1360 * var(--u)); height: calc(592 * var(--u)); display: block; }
+.mood-title { width: 100%; }
+.mood-row { position: absolute; left: 0; width: 100%; }
+.mood-row-1 { top: calc(155 * var(--u)); }
+.mood-row-2 { top: calc(267 * var(--u)); }
+.mood-row-3 { top: calc(383 * var(--u)); }
+.mood-row:last-child { top: calc(497 * var(--u)); }
+.countdown { left: calc(40 * var(--u)); top: calc(3275 * var(--u)); width: calc(1360 * var(--u)); height: calc(721 * var(--u)); display: block; background: white; padding-left: calc(2 * var(--u)); }
+.countdown img { width: calc(1351 * var(--u)); }
+.address { left: calc(42 * var(--u)); top: calc(4032 * var(--u)); width: calc(1357 * var(--u)); }
+.credits { left: calc(40 * var(--u)); top: calc(4147 * var(--u)); width: calc(1360 * var(--u)); padding: calc(11 * var(--u)) calc(15 * var(--u)) calc(11 * var(--u)) calc(28 * var(--u)); }
