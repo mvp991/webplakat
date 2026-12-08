@@ -1,0 +1,116 @@
+/* РЕЗОНАНС. Только HTML, CSS и три GIF. Макет Figma 1440 × 4419. */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; color: #fff; }
+body { font-family: Helvetica, Arial, sans-serif; font-weight: 700; }
+h1, h2, p { margin: 0; font: inherit; }
+img { display: block; }
+
+/* Один u — один пиксель оригинального макета при ширине 1440px. */
+.poster {
+  --u: min(0.0694444444vw, 1px);
+  --gap: calc(37 * var(--u));
+  --outline: calc(8 * var(--u));
+  --large: calc(100 * var(--u));
+  --small: calc(50 * var(--u));
+  width: 100%; max-width: 1440px; margin: 0 auto;
+  padding: var(--gap) calc(40 * var(--u));
+  display: flex; flex-direction: column; gap: var(--gap);
+  overflow: hidden;
+}
+.frame { border: var(--outline) solid white; }
+
+/* 01 — GIF занимает место исходной фотографии. */
+.hero { height: calc(811 * var(--u)); display: grid;
+  grid-template-columns: calc(1054 * var(--u)) 1fr;
+  gap: calc(29 * var(--u)); margin-left: calc(-11 * var(--u)); }
+.hero-photo { overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-title { display: flex; flex-direction: column; justify-content: space-between;
+  align-items: flex-start; font-size: var(--large); line-height: 1.15;
+  padding-top: calc(43 * var(--u)); margin-bottom: calc(-10 * var(--u)); }
+
+/* 02 — Оригинальная звёздочка повторяется по горизонтали без шва. */
+.star-strip { height: calc(78 * var(--u)); background-color: white;
+  background-image: url('assets/star.svg'); background-repeat: repeat-x;
+  background-size: calc(70 * var(--u)) calc(54 * var(--u));
+  background-position: 0 center; animation: star-marquee 0.1625s linear infinite; }
+@keyframes star-marquee { to { background-position: calc(-70 * var(--u)) center; } }
+
+/* 03 — левый блок и семь строк жанров. */
+.styles { display: grid; grid-template-columns: minmax(0, 550fr) minmax(0, 782fr);
+  gap: calc(28 * var(--u)); height: calc(822 * var(--u)); }
+.styles-left { display: grid; grid-template-rows: calc(323 * var(--u)) 1fr;
+  gap: calc(25 * var(--u)); min-width: 0; }
+.style-title { font-size: var(--large); line-height: .92;
+  padding: calc(5 * var(--u)) calc(13 * var(--u)); overflow: hidden; }
+.star-field { display: grid; place-items: center; background: white; overflow: hidden; cursor: default; }
+.big-star { width: calc(109 * var(--u)); height: auto; transform-origin: center;
+  animation: pulse-star 0.6s ease-in-out infinite alternate; }
+@keyframes pulse-star { from { transform: scale(1); } to { transform: scale(5.1); } }
+.star-field:hover .big-star, .star-field:focus-visible .big-star { animation-play-state: paused; }
+.genres { display: grid; grid-template-rows: repeat(7, 1fr); gap: calc(26 * var(--u)); min-width: 0; }
+.genre { position: relative; overflow: hidden; display: flex; align-items: center;
+  font-size: var(--large); line-height: 1; cursor: default; }
+/* Один визуальный экземпляр слова на кольцевой дорожке.
+   При пересечении края видны две части одного слова, без пустого кадра. */
+.genre-track { position: absolute; left: 0; width: 200%;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center; white-space: nowrap;
+  animation: single-word var(--duration) linear infinite;
+  animation-delay: calc(var(--delay) - var(--duration) / 2);
+  will-change: transform; }
+.genre-track span, .genre-track::after { display: block; text-align: center; }
+.genre-track::after { content: attr(data-word) / ""; }
+.genre.right .genre-track { animation-direction: reverse; }
+.genre:hover .genre-track, .genre:focus-visible .genre-track { animation-play-state: paused; }
+@keyframes single-word {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 04, 08 — две одинаковые половины дают непрерывную бегущую строку. */
+.ticker { background: white; color: black; height: calc(78 * var(--u));
+  font-size: var(--small); display: flex; align-items: center; overflow: hidden; }
+.ticker-track { display: flex; width: max-content; flex: 0 0 auto; align-items: center;
+  animation: ticker-scroll 3.5s linear infinite; }
+.ticker-track span { flex: 0 0 auto; white-space: nowrap; }
+@keyframes ticker-scroll { to { transform: translateX(-50%); } }
+.address .ticker-track { animation-duration: 3s; }
+
+/* 05 — Готовый GIF морфинга. */
+.morph { height: calc(721 * var(--u)); margin-left: calc(6 * var(--u)); }
+.morph img { width: 100%; height: 100%; object-fit: contain; }
+
+/* 06 — Все кнопки одинаковые до наведения, включая «возбужденный». */
+.moods { display: flex; flex-direction: column; gap: calc(19 * var(--u)); }
+.mood-title { height: calc(137 * var(--u)); display: grid; place-items: center;
+  font-size: var(--large); white-space: nowrap; line-height: 1; }
+.mood-row { display: grid; grid-template-columns: 1fr; gap: calc(20 * var(--u)); }
+.mood-row-1 { grid-template-columns: 210fr 300fr 477fr 313fr; }
+.mood-row-2 { grid-template-columns: 335fr 530fr 455fr; }
+.mood-row-3 { grid-template-columns: 305fr 404fr 202fr 389fr; }
+.mood-row button { display: grid; place-items: center; min-width: 0;
+  height: calc(95 * var(--u)); padding: 0; border: var(--outline) solid white;
+  background: black; color: white; font: inherit; font-size: var(--small);
+  line-height: 1; white-space: nowrap; cursor: pointer; border-radius: 0;
+  transition: background-color .12s, color .12s; }
+.mood-row button:hover, .mood-row button:focus-visible, .mood-row button:active {
+  background: white; color: black; }
+
+/* 07 — Сохранены все 12 кадров, в том числе пустые. */
+.countdown { height: calc(721 * var(--u)); margin-left: calc(2 * var(--u)); }
+.countdown img { width: 100%; height: 100%; object-fit: fill; }
+
+/* 08 — Титры полностью статичны. */
+.credits { height: calc(148 * var(--u)); padding: calc(11 * var(--u)) calc(23 * var(--u));
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: var(--small); line-height: 1.15; white-space: nowrap; }
+.group-mark { width: calc(268 * var(--u)); height: calc(110 * var(--u));
+  border: calc(7 * var(--u)) solid white; border-radius: 50%; display: grid;
+  place-items: center; font-size: calc(46 * var(--u)); letter-spacing: calc(-2 * var(--u)); }
+
+/* Системная настройка «уменьшение движения»: остановить CSS-анимации. */
+@media (prefers-reduced-motion: reduce) {
+  .star-strip, .big-star, .ticker-track, .genre-track { animation: none; }
+  .genre-track { transform: none; }
+}

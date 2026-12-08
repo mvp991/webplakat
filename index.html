@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резонанс — клуб для тебя</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="poster">
+    <!-- 01. Первый экран: покадровая анимация толпы -->
+    <section class="hero" aria-label="Резонанс — клуб для тебя">
+      <picture class="hero-photo">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/crowd-still.png">
+        <img src="assets/crowd.gif" alt="Танцующая толпа на концерте">
+      </picture>
+      <h1 class="hero-title"><span>клуб</span><span>для</span><span>тебя</span></h1>
+    </section>
+
+    <!-- 02. Зацикленная бегущая строка из звёздочек -->
+    <div class="star-strip" aria-hidden="true"></div>
+
+    <!-- 03. Выбери свой стиль -->
+    <section class="styles" aria-label="Выбери свой стиль">
+      <div class="styles-left">
+        <h2 class="style-title frame">выбери<br>свой ]] <br>стиль</h2>
+        <div class="star-field" tabindex="0" aria-label="Пульсирующая звёздочка. Наведи курсор, чтобы остановить.">
+          <img class="big-star" src="assets/big-star.svg" alt="">
+        </div>
+      </div>
+      <div class="genres">
+        <div class="genre frame left" tabindex="0" style="--duration:1.2495s; --delay:-0.6165s"><div class="genre-track" data-word="джаз"><span>джаз</span></div></div>
+        <div class="genre frame right" tabindex="0" style="--duration:1.1835s; --delay:-0.5835s"><div class="genre-track" data-word="рэп"><span>рэп</span></div></div>
+        <div class="genre frame right" tabindex="0" style="--duration:1.3665s; --delay:-0.6840s"><div class="genre-track" data-word="хип хоп"><span>хип хоп</span></div></div>
+        <div class="genre frame left" tabindex="0" style="--duration:1.2495s; --delay:-0.6000s"><div class="genre-track" data-word="фонк"><span>фонк</span></div></div>
+        <div class="genre frame left" tabindex="0" style="--duration:1.2660s; --delay:-0.6165s"><div class="genre-track" data-word="техно"><span>техно</span></div></div>
+        <div class="genre frame right" tabindex="0" style="--duration:1.2000s; --delay:-0.5835s"><div class="genre-track" data-word="рок"><span>рок</span></div></div>
+        <div class="genre frame left" tabindex="0" style="--duration:1.2000s; --delay:-0.5835s"><div class="genre-track" data-word="поп"><span>поп</span></div></div>
+      </div>
+    </section>
+
+    <!-- 04. Информационная бегущая строка -->
+    <div class="ticker" aria-label="наш сайт www.resonance.ru // забери свою музыкальную карту">
+      <div class="ticker-track" aria-hidden="true"><span>наш сайт www.resonance.ru // забери свою музыкальную карту&nbsp; /// &nbsp;</span><span>наш сайт www.resonance.ru // забери свою музыкальную карту&nbsp; /// &nbsp;</span></div>
+    </div>
+
+    <!-- 05. Морфинг 11 оригинальных векторных форм -->
+    <picture class="morph">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/morph-still.png">
+      <img src="assets/morph.gif" alt="Белые абстрактные фигуры перетекают друг в друга">
+    </picture>
+
+    <!-- 06. Эмоции: инверсия только при наведении -->
+    <section class="moods" aria-label="Какой сегодня ты?">
+      <h2 class="mood-title frame">какой сегодня ты?</h2>
+      <div class="mood-row mood-row-1">
+        <button type="button">злой</button><button type="button">добрый</button><button type="button">возбужденный</button><button type="button">милый</button>
+      </div>
+      <div class="mood-row mood-row-2">
+        <button type="button">грустный</button><button type="button">в предвкушении</button><button type="button">решительный</button>
+      </div>
+      <div class="mood-row mood-row-3">
+        <button type="button">в азарте</button><button type="button">удивленный</button><button type="button">пьян</button><button type="button">мечтающий</button>
+      </div>
+      <div class="mood-row"><button type="button">не понимающий, что чувствует</button></div>
+    </section>
+
+    <!-- 07. Кадры пользователя в порядке 0–11 -->
+    <picture class="countdown">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/countdown-still.png">
+      <img src="assets/countdown.gif" alt="Типографическая анимация: идущий человек, цифры и сервер">
+    </picture>
+
+    <!-- 08. Адрес и неподвижные титры -->
+    <div class="ticker address" aria-label="ваш сервер ждет вас // по адресу ул. Складная 17">
+      <div class="ticker-track" aria-hidden="true"><span>ваш сервер ждет вас // по адресу ул. Складная 17&nbsp; /// &nbsp;</span><span>ваш сервер ждет вас // по адресу ул. Складная 17&nbsp; /// &nbsp;</span></div>
+    </div>
+    <footer class="credits frame">
+      <div>Студент: Мария Плошихина<br>Куратор: Николай Цветников</div>
+      <div class="group-mark">Б26Д310</div>
+    </footer>
+  </main>
+</body>
+</html>
