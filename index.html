@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Резонанс — клуб для тебя</title>
+  <link rel="preload" as="image" href="assets/morph.gif?v=3" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=2">
 </head>
@@ -95,7 +96,7 @@
 
     <picture class="morph frame">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/morph-still.png">
-      <img src="assets/morph.gif" width="1355" height="721" alt="Белые фигуры плавно перетекают друг в друга">
+      <img src="assets/morph.gif?v=3" fetchpriority="high" loading="eager" width="1355" height="721" alt="Белые фигуры плавно перетекают друг в друга">
     </picture>
 
     <section class="moods" aria-labelledby="question">
@@ -124,7 +125,7 @@
 
     <picture class="countdown">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/countdown-still.png">
-      <img src="assets/countdown.gif" width="1351" height="721" alt="Идущий человек, цифры и сервер">
+      <img src="countdown.gif" width="1351" height="721" alt="Идущий человек, цифры и сервер">
     </picture>
 
     <div class="ticker address">
