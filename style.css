@@ -1,9 +1,12 @@
 /* Резонанс. Масштабируем размеры каждого фрейма по ширине плаката. */
 * { box-sizing: border-box; }
+/* Фон плаката и блоков с текстом не зависит от отрисовки фона body в Safari. */
+html, body, .poster, .frame {
+  color: #fff;
+  background-color: #000;
+}
 body {
   margin: 0;
-  color: #fff;
-  background: #000;
   font: bold 1rem/1.15 Helvetica, Arial, "Liberation Sans", sans-serif;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -250,7 +253,7 @@ input {
 .mood-row:nth-child(2) { grid-template-columns: 210fr 300fr 477fr 313fr; margin-top: calc(18 * var(--u)); }
 .mood-row:nth-child(3) { grid-template-columns: 335fr 530fr 455fr; margin-top: calc(17 * var(--u)); }
 .mood-row:nth-child(4) { grid-template-columns: 305fr 404fr 202fr 389fr; margin-top: calc(21 * var(--u)); }
-.mood { background: black; cursor: pointer; transition: background-color .12s, color .12s; }
+.mood { cursor: pointer; transition: background-color .12s, color .12s; }
 
 /* Титры */
 .credits {
@@ -349,8 +352,9 @@ input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
   .group-mark { width: calc(360.412 * var(--u)); height: calc(147.93 * var(--u)); font-size: calc(62 * var(--u)); border-width: calc(9 * var(--u)); }
 }
 
-/* iPad, 768 × 2311 */
-@media (min-width: 600px) and (max-width: 1099.98px) {
+/* «итог айпад», 768 × 2311. Учитываем и широкие планшеты в альбомной ориентации. */
+@media (min-width: 600px) and (max-width: 1099.98px),
+       (min-width: 1100px) and (max-width: 1376px) and (any-pointer: coarse) {
   .poster {
     --artboard: 768;
     --line: calc(4.267 * var(--u));
