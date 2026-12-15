@@ -65,7 +65,7 @@ input {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-:has(> input:focus-visible) {
+button:focus-visible, :has(> input:focus-visible) {
   outline: max(1px, calc(var(--line) / 2)) dashed white;
   outline-offset: max(1px, calc(var(--line) / 3));
 }
@@ -179,6 +179,24 @@ input {
   grid-template-areas: "title genres" "star genres";
 }
 .style-title { grid-area: title; }
+/* Область удержания занимает всю строку жанра или белое поле звезды. */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  min-height: 0;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button > :is(.genre-track, .big-star) { pointer-events: none; }
 .star-field {
   grid-area: star;
   display: grid;
@@ -274,18 +292,22 @@ input {
   letter-spacing: -.04em;
 }
 
-/* Клавиатура и сенсорный экран. Повторное нажатие снимает выбор. */
+/* Заголовки и эмоции переключаются повторным нажатием. */
 input:checked ~ .alternate { opacity: 1; }
 input:checked ~ .original { opacity: 0; }
-input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
 .mood:has(input:checked) { background: white; color: black; }
+
+/* Звезда и выбранный жанр стоят на паузе только во время нажатия. */
+button:active > :is(.big-star, .genre-track) { animation-play-state: paused; }
 
 /* На телефоне браузер может имитировать наведение после касания. */
 @media (hover: hover) and (pointer: fine) and (min-width: 600px) {
   input { pointer-events: none; }
   :is(.hero-title, .style-title):hover .alternate { opacity: 1; }
   :is(.hero-title, .style-title):hover .original { opacity: 0; }
-  .star-field:hover .big-star, .genre:hover .genre-track { animation-play-state: paused; }
+  @media not all and (any-pointer: coarse) {
+    button:hover > :is(.big-star, .genre-track) { animation-play-state: paused; }
+  }
   .mood:hover { background: white; color: black; }
   .mood { cursor: default; }
 }
