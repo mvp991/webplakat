@@ -25,8 +25,8 @@ picture img { width: 100%; height: 100%; object-fit: contain; }
   --tile: calc(70 * var(--u));
   --stars-time: .1625s;
   --pulse-time: .8s;
-  --website-time: 3.5s;
-  --address-time: 3s;
+  --website-time: 6.5s;
+  --address-time: 5.35s;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -137,6 +137,34 @@ input {
   to { transform: translate3d(calc(-1 * var(--tile)), 0, 0); }
 }
 
+/* Три повтора идут с интервалом в одну длину текста.
+   Каждый возвращается на старт только за границами видимой области. */
+.ticker-track, .genre-track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.ticker-track > span, .genre-track > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+  animation: scroll-past calc(var(--time) * 3) linear infinite;
+  animation-delay: calc(var(--time) * var(--phase));
+  animation-play-state: inherit;
+}
+:is(.ticker-track, .genre-track) > span:first-child { --phase: -1.5; }
+:is(.ticker-track, .genre-track) > span:nth-child(2) { --phase: -.5; }
+:is(.ticker-track, .genre-track) > span:last-child { --phase: -2.5; }
+@keyframes scroll-past {
+  from { transform: translateX(150%); }
+  to   { transform: translateX(-150%); }
+}
+
 /* Выбор стиля, жанры и пульсирующая звезда */
 .styles {
   display: grid;
@@ -179,63 +207,31 @@ input {
 .genre:nth-child(4) { --time: 1.4994s; }
 .genre:nth-child(5) { --time: 1.5192s; }
 .genre:nth-child(6), .genre:nth-child(7) { --time: 1.44s; }
-.genre-track {
-  position: absolute;
-  left: 0;
-  width: 200%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-align: center;
-  animation: loop var(--time) linear infinite;
+.genre-track > span {
+  width: 100%;
+  justify-content: center;
 }
-.genre-track::after { content: attr(data-word); }
-.right .genre-track { animation-direction: reverse; }
-/* Перемещение на одну из двух одинаковых половин без пустого кадра. */
-@keyframes loop {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
+.right .genre-track > span { animation-direction: reverse; }
 
-/* Информационные строки, морфинг и типографическая анимация */
+/* Текст занимает свою естественную ширину. Отступы у всех разделителей одинаковые. */
 .ticker {
-  isolation: isolate;
-  display: flex;
-  align-items: center;
+  --time: var(--website-time);
   height: var(--strip);
   background: white;
   color: black;
-  overflow: hidden;
   font-size: var(--small);
+  overflow: hidden;
 }
-.ticker-track {
-  display: flex;
+.address { --time: var(--address-time); }
+.ticker-track > span {
   width: max-content;
-  height: 100%;
-  flex: none;
-  background: white;
-  white-space: nowrap;
-  backface-visibility: hidden;
-  will-change: transform;
-  animation: loop var(--website-time) linear infinite;
+  min-width: 75%;
 }
-.address .ticker-track { animation-duration: var(--address-time); }
-.ticker-track span {
-  display: flex;
-  align-items: center;
-  flex: none;
-  min-width: calc(var(--artboard) * var(--u));
-}
-/* В WebKit дробный шаг может давать сдвиг при переходе между повторами. */
-@supports (width: round(up, 1em, 1px)) {
-  .ticker-track span { min-width: round(up, 32.5em, 1px); }
-  .address .ticker-track span { min-width: round(up, calc(var(--artboard) * var(--u)), 1px); }
-}
-/* Разделитель входит в обе половины строки и занимает остаток ширины. */
-.ticker-track span::after {
+.ticker-track > span::after {
   content: "//";
-  flex: 1 0 1.12em;
-  text-align: center;
+  margin-inline: .32em;
 }
+
 .morph, .countdown { height: calc(721 * var(--u)); }
 .countdown { background: white; }
 .countdown img { margin-left: .147%; width: 99.338%; }
@@ -490,14 +486,13 @@ input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star-strip::before, .ticker-track, .genre-track, .big-star { animation: none; }
+  .star-strip::before, :is(.ticker-track, .genre-track) > span, .big-star { animation: none; }
+  :is(.ticker-track, .genre-track) > span:not(:first-child),
+  .ticker-track > span::after { display: none; }
   .mood { transition: none; }
-  .ticker-track {
+  .ticker-track > span {
     width: 100%;
-    will-change: auto;
     justify-content: center;
     font-size: .83em;
   }
-  .ticker .ticker-track span { padding: 0; min-width: 0; }
-  .ticker-track span::after, .ticker-track span[aria-hidden] { display: none; }
 }

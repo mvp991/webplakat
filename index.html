@@ -7,7 +7,7 @@
   <title>Резонанс — клуб для тебя</title>
   <link rel="preload" as="image" href="assets/morph.gif?v=3" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <main class="poster" aria-label="Резонанс">
@@ -51,34 +51,34 @@
         </span>
       </h2>
       <div class="genres">
-        <!-- Вторая копия слова в CSS показывает его продолжение с другого края. -->
+        <!-- Слово переходит с одного края строки на другой. Направление задаёт класс right. -->
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — джаз">
-          <span class="genre-track" aria-hidden="true" data-word="джаз"><span>джаз</span></span>
+          <span class="genre-track" aria-hidden="true"><span>джаз</span><span>джаз</span><span>джаз</span></span>
         </div>
         <div class="genre frame right">
           <input type="checkbox" aria-label="Пауза — рэп">
-          <span class="genre-track" aria-hidden="true" data-word="рэп"><span>рэп</span></span>
+          <span class="genre-track" aria-hidden="true"><span>рэп</span><span>рэп</span><span>рэп</span></span>
         </div>
         <div class="genre frame right">
           <input type="checkbox" aria-label="Пауза — хип хоп">
-          <span class="genre-track" aria-hidden="true" data-word="хип хоп"><span>хип хоп</span></span>
+          <span class="genre-track" aria-hidden="true"><span>хип хоп</span><span>хип хоп</span><span>хип хоп</span></span>
         </div>
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — фонк">
-          <span class="genre-track" aria-hidden="true" data-word="фонк"><span>фонк</span></span>
+          <span class="genre-track" aria-hidden="true"><span>фонк</span><span>фонк</span><span>фонк</span></span>
         </div>
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — техно">
-          <span class="genre-track" aria-hidden="true" data-word="техно"><span>техно</span></span>
+          <span class="genre-track" aria-hidden="true"><span>техно</span><span>техно</span><span>техно</span></span>
         </div>
         <div class="genre frame right">
           <input type="checkbox" aria-label="Пауза — рок">
-          <span class="genre-track" aria-hidden="true" data-word="рок"><span>рок</span></span>
+          <span class="genre-track" aria-hidden="true"><span>рок</span><span>рок</span><span>рок</span></span>
         </div>
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — поп">
-          <span class="genre-track" aria-hidden="true" data-word="поп"><span>поп</span></span>
+          <span class="genre-track" aria-hidden="true"><span>поп</span><span>поп</span><span>поп</span></span>
         </div>
       </div>
       <div class="star-field">
@@ -90,6 +90,7 @@
     <div class="ticker">
       <div class="ticker-track">
         <span>наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+        <span aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
         <span aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
       </div>
     </div>
@@ -131,6 +132,7 @@
     <div class="ticker address">
       <div class="ticker-track">
         <span>ваш сервер ждет вас // по адресу ул. Складная 17</span>
+        <span aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
         <span aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
       </div>
     </div>
