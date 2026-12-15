@@ -65,7 +65,7 @@ input {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-button:focus-visible, :has(> input:focus-visible) {
+:has(> input:focus-visible) {
   outline: max(1px, calc(var(--line) / 2)) dashed white;
   outline-offset: max(1px, calc(var(--line) / 3));
 }
@@ -80,7 +80,9 @@ button:focus-visible, :has(> input:focus-visible) {
   margin-bottom: calc(4 * var(--u));
 }
 .hero-photo { min-width: 0; min-height: 0; }
+.hero-photo picture { width: 100%; height: 100%; }
 .hero-photo img { object-fit: cover; }
+.crowd-switch, .crowd-hint { display: none; }
 .original, .alternate {
   position: absolute;
   inset: 0;
@@ -179,24 +181,6 @@ button:focus-visible, :has(> input:focus-visible) {
   grid-template-areas: "title genres" "star genres";
 }
 .style-title { grid-area: title; }
-/* Область удержания занимает всю строку жанра или белое поле звезды. */
-button {
-  -webkit-appearance: none;
-  appearance: none;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  min-height: 0;
-  font: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-button > :is(.genre-track, .big-star) { pointer-events: none; }
 .star-field {
   grid-area: star;
   display: grid;
@@ -292,13 +276,11 @@ button > :is(.genre-track, .big-star) { pointer-events: none; }
   letter-spacing: -.04em;
 }
 
-/* Заголовки и эмоции переключаются повторным нажатием. */
+/* Клавиатура и сенсорный экран. Повторное нажатие снимает выбор. */
 input:checked ~ .alternate { opacity: 1; }
 input:checked ~ .original { opacity: 0; }
+input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
 .mood:has(input:checked) { background: white; color: black; }
-
-/* Звезда и выбранный жанр стоят на паузе только во время нажатия. */
-button:active > :is(.big-star, .genre-track) { animation-play-state: paused; }
 
 /* На телефоне браузер может имитировать наведение после касания. */
 @media (hover: hover) and (pointer: fine) and (min-width: 600px) {
@@ -306,10 +288,14 @@ button:active > :is(.big-star, .genre-track) { animation-play-state: paused; }
   :is(.hero-title, .style-title):hover .alternate { opacity: 1; }
   :is(.hero-title, .style-title):hover .original { opacity: 0; }
   @media not all and (any-pointer: coarse) {
-    button:hover > :is(.big-star, .genre-track) { animation-play-state: paused; }
+    .star-field:hover .big-star, .genre:hover .genre-track { animation-play-state: paused; }
   }
   .mood:hover { background: white; color: black; }
   .mood { cursor: default; }
+}
+
+@media (any-pointer: coarse) {
+  .genre input, .star-field input { pointer-events: auto; }
 }
 
 /* Windows, 1920 × 5012 */
@@ -511,7 +497,31 @@ button:active > :is(.big-star, .genre-track) { animation-play-state: paused; }
   }
 }
 
+/* При уменьшении движения первый кадр можно запустить вручную. */
 @media (prefers-reduced-motion: reduce) {
+  .crowd-switch { display: block; pointer-events: auto; }
+  .crowd-hint {
+    display: block;
+    position: absolute;
+    bottom: calc(3 * var(--line));
+    left: calc(3 * var(--line));
+    background: white;
+    color: black;
+    padding: .36em .65em;
+    font-size: clamp(14px, var(--small), 24px);
+    pointer-events: none;
+  }
+  .crowd-hint::before { content: "Включить анимацию"; }
+  .crowd-switch:checked ~ .crowd-hint::before { content: "Остановить"; }
+  .crowd-switch:checked + picture { background: black url("assets/dance.webp") center / cover no-repeat; }
+  .crowd-switch:checked + picture img { visibility: hidden; }
+  @media (max-width: 599.98px) {
+    .crowd-switch:checked + picture { background-image: url("assets/dance-mobile.webp"); }
+  }
+  @media (min-width: 1680px) {
+    .crowd-switch:checked + picture { background-position: center top; }
+  }
+
   .star-strip::before, :is(.ticker-track, .genre-track) > span, .big-star { animation: none; }
   :is(.ticker-track, .genre-track) > span:not(:first-child),
   .ticker-track > span::after { display: none; }

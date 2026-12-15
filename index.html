@@ -6,17 +6,25 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
   <title>Резонанс — клуб для тебя</title>
+  <link rel="preload" as="image" type="image/webp" href="assets/dance-mobile.webp" media="(max-width: 599.98px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/dance.webp" media="(min-width: 600px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/morph.gif?v=3" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="icon" href="assets/star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <main class="poster" aria-label="Резонанс">
     <header class="hero">
-      <picture class="hero-photo frame">
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/crowd-still.gif">
-        <img src="assets/%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%D1%82%D0%B0%D0%BD%D1%86%D1%83%D1%8E%D1%82_1.gif" alt="В клубе танцуют" width="1092" height="848" fetchpriority="high">
-      </picture>
+      <div class="hero-photo frame">
+        <input type="checkbox" class="crowd-switch" aria-label="Включить анимацию «В клубе танцуют»">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/crowd-still.gif">
+          <source media="(max-width: 599.98px)" type="image/webp" srcset="assets/dance-mobile.webp">
+          <source type="image/webp" srcset="assets/dance.webp">
+          <img src="assets/%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%D1%82%D0%B0%D0%BD%D1%86%D1%83%D1%8E%D1%82_1.gif" alt="В клубе танцуют" width="1092" height="848" loading="eager" fetchpriority="high">
+        </picture>
+        <span class="crowd-hint" aria-hidden="true"></span>
+      </div>
       <h1 class="hero-title frame">
         <input type="checkbox" aria-label="Клуб для тебя — сейчас и всегда">
         <span class="original" aria-hidden="true">
@@ -53,31 +61,39 @@
       </h2>
       <div class="genres">
         <!-- Слово переходит с одного края строки на другой. Направление задаёт класс right. -->
-        <button type="button" class="genre frame" aria-label="Джаз — удерживайте для паузы">
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — джаз">
           <span class="genre-track" aria-hidden="true"><span>джаз</span><span>джаз</span><span>джаз</span></span>
-        </button>
-        <button type="button" class="genre frame right" aria-label="Рэп — удерживайте для паузы">
+        </div>
+        <div class="genre frame right">
+          <input type="checkbox" aria-label="Пауза — рэп">
           <span class="genre-track" aria-hidden="true"><span>рэп</span><span>рэп</span><span>рэп</span></span>
-        </button>
-        <button type="button" class="genre frame right" aria-label="Хип хоп — удерживайте для паузы">
+        </div>
+        <div class="genre frame right">
+          <input type="checkbox" aria-label="Пауза — хип хоп">
           <span class="genre-track" aria-hidden="true"><span>хип хоп</span><span>хип хоп</span><span>хип хоп</span></span>
-        </button>
-        <button type="button" class="genre frame" aria-label="Фонк — удерживайте для паузы">
+        </div>
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — фонк">
           <span class="genre-track" aria-hidden="true"><span>фонк</span><span>фонк</span><span>фонк</span></span>
-        </button>
-        <button type="button" class="genre frame" aria-label="Техно — удерживайте для паузы">
+        </div>
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — техно">
           <span class="genre-track" aria-hidden="true"><span>техно</span><span>техно</span><span>техно</span></span>
-        </button>
-        <button type="button" class="genre frame right" aria-label="Рок — удерживайте для паузы">
+        </div>
+        <div class="genre frame right">
+          <input type="checkbox" aria-label="Пауза — рок">
           <span class="genre-track" aria-hidden="true"><span>рок</span><span>рок</span><span>рок</span></span>
-        </button>
-        <button type="button" class="genre frame" aria-label="Поп — удерживайте для паузы">
+        </div>
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — поп">
           <span class="genre-track" aria-hidden="true"><span>поп</span><span>поп</span><span>поп</span></span>
-        </button>
+        </div>
       </div>
-      <button type="button" class="star-field" aria-label="Удерживайте, чтобы остановить пульсацию звезды">
-        <img class="big-star" src="assets/big-star.svg" alt="" draggable="false">
-      </button>
+      <div class="star-field">
+        <input type="checkbox" aria-label="Пауза — пульсация звезды">
+        <img class="big-star" src="assets/big-star.svg" alt="">
+      </div>
     </section>
 
     <div class="ticker">
