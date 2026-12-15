@@ -3,81 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
   <title>Резонанс — клуб для тебя</title>
+  <link rel="icon" href="assets/star.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="poster">
-    <!-- 01. Первый экран: покадровая анимация толпы -->
-    <section class="hero" aria-label="Резонанс — клуб для тебя">
-      <picture class="hero-photo">
-        <source media="(prefers-reduced-motion: reduce)" srcset="assets/crowd-still.png">
-        <img src="assets/crowd.gif" alt="Танцующая толпа на концерте">
+  <main class="poster" aria-label="Резонанс">
+    <header class="hero">
+      <picture class="hero-photo frame">
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/crowd-still.gif">
+        <img src="assets/%D0%B2%20%D0%BA%D0%BB%D1%83%D0%B1%D0%B5%20%D1%82%D0%B0%D0%BD%D1%86%D1%83%D1%8E%D1%82_1.gif" alt="В клубе танцуют" width="1092" height="848" fetchpriority="high">
       </picture>
-      <h1 class="hero-title"><span>клуб</span><span>для</span><span>тебя</span></h1>
-    </section>
+      <h1 class="hero-title frame">
+        <input type="checkbox" aria-label="Клуб для тебя — сейчас и всегда">
+        <span class="original" aria-hidden="true">
+          <span>клуб</span>
+          <span>для</span>
+          <span>тебя</span>
+        </span>
+        <span class="alternate" aria-hidden="true">
+          <span>сейчас</span>
+          <picture class="and">
+            <source media="(max-width: 599.98px)" srcset="assets/and-phone.svg">
+            <img src="assets/and.svg" alt="и">
+          </picture>
+          <span>всегда</span>
+        </span>
+      </h1>
+    </header>
 
-    <!-- 02. Зацикленная бегущая строка из звёздочек -->
     <div class="star-strip" aria-hidden="true"></div>
 
-    <!-- 03. Выбери свой стиль -->
-    <section class="styles" aria-label="Выбери свой стиль">
-      <div class="styles-left">
-        <h2 class="style-title frame" tabindex="0" aria-label="Выбери свой стиль — выбери себя">
-          <span class="style-default" aria-hidden="true"><span>выбери</span><span>свой <span class="style-brackets">]]</span></span><span>стиль</span></span>
-          <img class="style-hover" src="assets/choose-yourself.png" alt="выбери себя">
-        </h2>
-        <div class="star-field" tabindex="0" aria-label="Пульсирующая звёздочка. Наведи курсор, чтобы остановить.">
-          <img class="big-star" src="assets/big-star.svg" alt="">
+    <section class="styles" aria-label="Музыкальные стили">
+      <h2 class="style-title frame">
+        <input type="checkbox" aria-label="Выбери свой стиль — выбери себя">
+        <span class="original" aria-hidden="true">
+          <span>выбери</span>
+          <span>свой</span>
+          <span>]]</span>
+          <span>стиль</span>
+        </span>
+        <span class="alternate" aria-hidden="true">
+          <span>выбери</span>
+          <span>себя</span>
+        </span>
+      </h2>
+      <div class="genres">
+        <!-- Вторая копия слова в CSS показывает его продолжение с другого края. -->
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — джаз">
+          <span class="genre-track" aria-hidden="true" data-word="джаз"><span>джаз</span></span>
+        </div>
+        <div class="genre frame right">
+          <input type="checkbox" aria-label="Пауза — рэп">
+          <span class="genre-track" aria-hidden="true" data-word="рэп"><span>рэп</span></span>
+        </div>
+        <div class="genre frame right">
+          <input type="checkbox" aria-label="Пауза — хип хоп">
+          <span class="genre-track" aria-hidden="true" data-word="хип хоп"><span>хип хоп</span></span>
+        </div>
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — фонк">
+          <span class="genre-track" aria-hidden="true" data-word="фонк"><span>фонк</span></span>
+        </div>
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — техно">
+          <span class="genre-track" aria-hidden="true" data-word="техно"><span>техно</span></span>
+        </div>
+        <div class="genre frame right">
+          <input type="checkbox" aria-label="Пауза — рок">
+          <span class="genre-track" aria-hidden="true" data-word="рок"><span>рок</span></span>
+        </div>
+        <div class="genre frame">
+          <input type="checkbox" aria-label="Пауза — поп">
+          <span class="genre-track" aria-hidden="true" data-word="поп"><span>поп</span></span>
         </div>
       </div>
-      <div class="genres">
-        <div class="genre frame left" tabindex="0" style="--duration:1.2495s; --delay:-0.6165s"><div class="genre-track" data-word="джаз"><span>джаз</span></div></div>
-        <div class="genre frame right" tabindex="0" style="--duration:1.1835s; --delay:-0.5835s"><div class="genre-track" data-word="рэп"><span>рэп</span></div></div>
-        <div class="genre frame right" tabindex="0" style="--duration:1.3665s; --delay:-0.6840s"><div class="genre-track" data-word="хип хоп"><span>хип хоп</span></div></div>
-        <div class="genre frame left" tabindex="0" style="--duration:1.2495s; --delay:-0.6000s"><div class="genre-track" data-word="фонк"><span>фонк</span></div></div>
-        <div class="genre frame left" tabindex="0" style="--duration:1.2660s; --delay:-0.6165s"><div class="genre-track" data-word="техно"><span>техно</span></div></div>
-        <div class="genre frame right" tabindex="0" style="--duration:1.2000s; --delay:-0.5835s"><div class="genre-track" data-word="рок"><span>рок</span></div></div>
-        <div class="genre frame left" tabindex="0" style="--duration:1.2000s; --delay:-0.5835s"><div class="genre-track" data-word="поп"><span>поп</span></div></div>
+      <div class="star-field">
+        <input type="checkbox" aria-label="Пауза — пульсация звезды">
+        <img class="big-star" src="assets/big-star.svg" alt="">
       </div>
     </section>
 
-    <!-- 04. Информационная бегущая строка -->
-    <div class="ticker" aria-label="наш сайт www.resonance.ru // забери свою музыкальную карту">
-      <div class="ticker-track" aria-hidden="true"><span>наш сайт www.resonance.ru // забери свою музыкальную карту&nbsp; /// &nbsp;</span><span>наш сайт www.resonance.ru // забери свою музыкальную карту&nbsp; /// &nbsp;</span></div>
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+        <span aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+      </div>
     </div>
 
-    <!-- 05. Морфинг 11 оригинальных векторных форм -->
-    <picture class="morph">
+    <picture class="morph frame">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/morph-still.png">
-      <img src="assets/morph.gif" alt="Белые абстрактные фигуры перетекают друг в друга">
+      <img src="assets/morph.webp" width="1355" height="721" alt="Белые фигуры плавно перетекают друг в друга">
     </picture>
 
-    <!-- 06. Эмоции: инверсия только при наведении -->
-    <section class="moods" aria-label="Какой сегодня ты?">
-      <h2 class="mood-title frame">какой сегодня ты?</h2>
-      <div class="mood-row mood-row-1">
-        <button type="button">злой</button><button type="button">добрый</button><button type="button">возбужденный</button><button type="button">милый</button>
+    <section class="moods" aria-labelledby="question">
+      <h2 class="mood-title frame" id="question">какой сегодня ты?</h2>
+      <div class="mood-row">
+        <div class="mood frame"><input type="checkbox" aria-label="злой">злой</div>
+        <div class="mood frame"><input type="checkbox" aria-label="добрый">добрый</div>
+        <div class="mood frame"><input type="checkbox" aria-label="возбужденный">возбужденный</div>
+        <div class="mood frame"><input type="checkbox" aria-label="милый">милый</div>
       </div>
-      <div class="mood-row mood-row-2">
-        <button type="button">грустный</button><button type="button">в предвкушении</button><button type="button">решительный</button>
+      <div class="mood-row">
+        <div class="mood frame"><input type="checkbox" aria-label="грустный">грустный</div>
+        <div class="mood frame"><input type="checkbox" aria-label="в предвкушении">в предвкушении</div>
+        <div class="mood frame"><input type="checkbox" aria-label="решительный">решительный</div>
       </div>
-      <div class="mood-row mood-row-3">
-        <button type="button">в азарте</button><button type="button">удивленный</button><button type="button">пьян</button><button type="button">мечтающий</button>
+      <div class="mood-row">
+        <div class="mood frame"><input type="checkbox" aria-label="в азарте">в азарте</div>
+        <div class="mood frame"><input type="checkbox" aria-label="удивленный">удивленный</div>
+        <div class="mood frame"><input type="checkbox" aria-label="пьян">пьян</div>
+        <div class="mood frame"><input type="checkbox" aria-label="мечтающий">мечтающий</div>
       </div>
-      <div class="mood-row"><button type="button">не понимающий, что чувствует</button></div>
+      <div class="mood-row">
+        <div class="mood frame"><input type="checkbox" aria-label="не понимающий, что чувствует">не понимающий, что чувствует</div>
+      </div>
     </section>
 
-    <!-- 07. Кадры пользователя в порядке 0–11 -->
     <picture class="countdown">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/countdown-still.png">
-      <img src="assets/countdown.gif" alt="Типографическая анимация: идущий человек, цифры и сервер">
+      <img src="assets/countdown.gif" width="1351" height="721" alt="Идущий человек, цифры и сервер">
     </picture>
 
-    <!-- 08. Адрес и неподвижные титры -->
-    <div class="ticker address" aria-label="ваш сервер ждет вас // по адресу ул. Складная 17">
-      <div class="ticker-track" aria-hidden="true"><span>ваш сервер ждет вас // по адресу ул. Складная 17&nbsp; /// &nbsp;</span><span>ваш сервер ждет вас // по адресу ул. Складная 17&nbsp; /// &nbsp;</span></div>
+    <div class="ticker address">
+      <div class="ticker-track">
+        <span>ваш сервер ждет вас // по адресу ул. Складная 17</span>
+        <span aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
+      </div>
     </div>
+
     <footer class="credits frame">
       <div>Студент: Мария Плошихина<br>Куратор: Николай Цветников</div>
       <div class="group-mark">Б26Д310</div>
