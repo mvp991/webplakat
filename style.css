@@ -13,7 +13,7 @@ h1, h2 { font: inherit; margin: 0; }
 img, picture { display: block; }
 picture img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Макбук, 1440 × 4347. Коэффициенты скорости относительно прежнего сайта. */
+/* Макбук, 1440 × 4347. Время движения задаётся в секундах. */
 .poster {
   --artboard: 1440;
   --u: calc(100vw / var(--artboard));
@@ -23,8 +23,10 @@ picture img { width: 100%; height: 100%; object-fit: contain; }
   --gap: calc(36 * var(--u));
   --strip: calc(78 * var(--u));
   --tile: calc(70 * var(--u));
-  --speed: 1.5;
-  --genres-speed: 1.25;
+  --stars-time: .1625s;
+  --pulse-time: .8s;
+  --website-time: 3.5s;
+  --address-time: 3s;
   display: flex;
   flex-direction: column;
   gap: var(--gap);
@@ -119,11 +121,21 @@ input {
 /* Узор движется ровно на один шаг, поэтому стык не виден. */
 .star-strip {
   height: var(--strip);
-  background: white url("assets/star.svg") repeat-x 0 center;
-  background-size: var(--tile) 66.667%;
-  animation: stars calc(.1625s / var(--speed)) linear infinite;
+  background: white;
+  overflow: hidden;
 }
-@keyframes stars { to { background-position: calc(-1 * var(--tile)) center; } }
+.star-strip::before {
+  content: "";
+  display: block;
+  width: calc(100% + var(--tile));
+  height: 100%;
+  background: url("assets/star.svg") repeat-x 0 center / var(--tile) 66.667%;
+  animation: stars var(--stars-time) linear infinite;
+}
+@keyframes stars {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-1 * var(--tile)), 0, 0); }
+}
 
 /* Выбор стиля, жанры и пульсирующая звезда */
 .styles {
@@ -144,7 +156,7 @@ input {
 }
 .big-star {
   width: 19.82%;
-  animation: pulse calc(.6s / var(--speed)) ease-in-out infinite alternate;
+  animation: pulse var(--pulse-time) ease-in-out infinite alternate;
 }
 @keyframes pulse { to { transform: scale(5.1); } }
 .genres {
@@ -161,12 +173,12 @@ input {
 }
 .genre:not(:first-child) { width: 99.6178%; }
 .genre:last-child { justify-self: end; }
-.genre:nth-child(1) { --time: 1.2495s; }
-.genre:nth-child(2) { --time: 1.1835s; }
-.genre:nth-child(3) { --time: 1.3665s; }
-.genre:nth-child(4) { --time: 1.2495s; }
-.genre:nth-child(5) { --time: 1.266s; }
-.genre:nth-child(6), .genre:nth-child(7) { --time: 1.2s; }
+.genre:nth-child(1) { --time: 1.4994s; }
+.genre:nth-child(2) { --time: 1.4202s; }
+.genre:nth-child(3) { --time: 1.6398s; }
+.genre:nth-child(4) { --time: 1.4994s; }
+.genre:nth-child(5) { --time: 1.5192s; }
+.genre:nth-child(6), .genre:nth-child(7) { --time: 1.44s; }
 .genre-track {
   position: absolute;
   left: 0;
@@ -174,14 +186,19 @@ input {
   display: grid;
   grid-template-columns: 1fr 1fr;
   text-align: center;
-  animation: loop calc(var(--time) / var(--genres-speed)) linear infinite;
+  animation: loop var(--time) linear infinite;
 }
 .genre-track::after { content: attr(data-word); }
 .right .genre-track { animation-direction: reverse; }
-@keyframes loop { to { transform: translateX(-50%); } }
+/* Перемещение на одну из двух одинаковых половин без пустого кадра. */
+@keyframes loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
 
 /* Информационные строки, морфинг и типографическая анимация */
 .ticker {
+  isolation: isolate;
   display: flex;
   align-items: center;
   height: var(--strip);
@@ -192,12 +209,33 @@ input {
 }
 .ticker-track {
   display: flex;
+  width: max-content;
+  height: 100%;
   flex: none;
-  animation: loop calc(3.5s / var(--speed)) linear infinite;
+  background: white;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: loop var(--website-time) linear infinite;
 }
-.ticker-track span { padding-inline: .32em .8em; min-width: calc(var(--artboard) * var(--u)); }
-.address .ticker-track { animation-duration: calc(3s / var(--speed)); }
-.address span { padding-inline: 1.36em; }
+.address .ticker-track { animation-duration: var(--address-time); }
+.ticker-track span {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: calc(var(--artboard) * var(--u));
+}
+/* В WebKit дробный шаг может давать сдвиг при переходе между повторами. */
+@supports (width: round(up, 1em, 1px)) {
+  .ticker-track span { min-width: round(up, 32.5em, 1px); }
+  .address .ticker-track span { min-width: round(up, calc(var(--artboard) * var(--u)), 1px); }
+}
+/* Разделитель входит в обе половины строки и занимает остаток ширины. */
+.ticker-track span::after {
+  content: "//";
+  flex: 1 0 1.12em;
+  text-align: center;
+}
 .morph, .countdown { height: calc(721 * var(--u)); }
 .countdown { background: white; }
 .countdown img { margin-left: .147%; width: 99.338%; }
@@ -375,7 +413,7 @@ input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
     --tile: calc(19.2 * var(--u));
     padding: calc(13 * var(--u)) calc(10 * var(--u));
   }
-  .star-strip { background-size: var(--tile) 58%; }
+  .star-strip::before { background-size: var(--tile) 58%; }
   .hero, .styles {
     height: auto;
     margin: 0;
@@ -452,13 +490,14 @@ input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star-strip, .ticker-track, .genre-track, .big-star { animation: none; }
+  .star-strip::before, .ticker-track, .genre-track, .big-star { animation: none; }
   .mood { transition: none; }
   .ticker-track {
     width: 100%;
+    will-change: auto;
     justify-content: center;
     font-size: .83em;
   }
-  .ticker-track span { padding: 0; min-width: 0; }
-  .ticker-track span[aria-hidden] { display: none; }
+  .ticker .ticker-track span { padding: 0; min-width: 0; }
+  .ticker-track span::after, .ticker-track span[aria-hidden] { display: none; }
 }
