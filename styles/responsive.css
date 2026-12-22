@@ -216,7 +216,7 @@
   .crowd-switch:checked + picture { background: black url("../assets/dance.webp") center / cover no-repeat; }
   .crowd-switch:checked + picture img { visibility: hidden; }
   @media (max-width: 599.98px) {
-    .crowd-switch:checked + picture { background-image: url("assets/dance-mobile.webp"); }
+    .crowd-switch:checked + picture { background-image: url("..assets/dance-mobile.webp"); }
   }
   @media (min-width: 1680px) {
     .crowd-switch:checked + picture { background-position: center top; }
