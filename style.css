@@ -142,33 +142,30 @@ input {
   to { transform: translate3d(calc(-1 * var(--tile)), 0, 0); }
 }
 
-/* Три повтора (у жанров — текст и две CSS-копии) идут с интервалом
-   в одну длину текста. Каждый возвращается за границами видимой области. */
-.ticker-track, .genre-track {
-  position: relative;
+/* ИИ: ChatGPT помог адаптировать пример бегущей строки с пары.
+   Две одинаковые группы движутся вместе; после сдвига на 50% цикл повторяется. */
+.marquee {
+  display: block;
   overflow: hidden;
   width: 100%;
   height: 100%;
 }
-.ticker-track > span, .genre-track > span,
-.genre-track::before, .genre-track::after {
-  position: absolute;
-  top: 0;
-  left: 0;
+.marquee__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: marquee var(--time) linear infinite;
+  animation-play-state: inherit;
+}
+.marquee__group {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   height: 100%;
   white-space: nowrap;
-  animation: scroll-past calc(var(--time) * 3) linear infinite;
-  animation-delay: calc(var(--time) * var(--phase));
-  animation-play-state: inherit;
 }
-.ticker-track > span:first-child, .genre-track > span { --phase: -1.5; }
-.ticker-track > span:nth-child(2), .genre-track::before { --phase: -.5; }
-.ticker-track > span:last-child, .genre-track::after { --phase: -2.5; }
-@keyframes scroll-past {
-  from { transform: translateX(150%); }
-  to   { transform: translateX(-150%); }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
 /* Выбор стиля, жанры и пульсирующая звезда */
@@ -213,14 +210,14 @@ input {
 .genre:nth-child(4) { --time: 1.4994s; }
 .genre:nth-child(5) { --time: 1.5192s; }
 .genre:nth-child(6), .genre:nth-child(7) { --time: 1.44s; }
-.genre-track > span, .genre-track::before, .genre-track::after {
-  width: 100%;
+.genre-track .marquee__track {
+  width: 200%;
+}
+.genre-track .marquee__group {
+  flex: 0 0 50%;
   justify-content: center;
 }
-/* ИИ: ChatGPT заменил два повторяющихся тега на CSS-копии текста из data-text. */
-.genre-track::before, .genre-track::after { content: attr(data-text); }
-.right .genre-track > span,
-.right .genre-track::before, .right .genre-track::after { animation-direction: reverse; }
+.right .marquee__track { animation-direction: reverse; }
 
 /* Текст занимает свою естественную ширину. Отступы у всех разделителей одинаковые. */
 .ticker {
@@ -232,11 +229,13 @@ input {
   overflow: hidden;
 }
 .address { --time: var(--address-time); }
-.ticker-track > span {
-  width: max-content;
-  min-width: 75%;
+.ticker-track .marquee__track {
+  min-width: 200%;
 }
-.ticker-track > span::after {
+.ticker-track .marquee__group {
+  flex-grow: 1;
+}
+.ticker-track .marquee__group::after {
   content: "//";
   margin-inline: .32em;
 }
@@ -526,15 +525,17 @@ input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
     .crowd-switch:checked + picture { background-position: center top; }
   }
 
-  .star-strip::before, :is(.ticker-track, .genre-track) > span, .big-star,
-  .genre-track::before, .genre-track::after { animation: none; }
-  .ticker-track > span:not(:first-child),
-  .ticker-track > span::after,
-  .genre-track::before, .genre-track::after { display: none; }
-  .mood { transition: none; }
-  .ticker-track > span {
+  .star-strip::before, .marquee__track, .big-star { animation: none; }
+  .marquee__group:not(:first-child),
+  .ticker-track .marquee__group::after { display: none; }
+  .marquee .marquee__track {
     width: 100%;
-    justify-content: center;
-    font-size: .83em;
+    min-width: 0;
   }
+  .marquee .marquee__group {
+    flex: 0 0 100%;
+    justify-content: center;
+  }
+  .mood { transition: none; }
+  .ticker-track .marquee__group { font-size: .83em; }
 }

@@ -9,7 +9,7 @@
   <link rel="preload" as="image" type="image/webp" href="assets/dance-mobile.webp" media="(max-width: 599.98px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/dance.webp" media="(min-width: 600px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/morph.gif?v=3" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <main class="poster" aria-label="Резонанс">
@@ -62,31 +62,66 @@
         <!-- Слово переходит с одного края строки на другой. Направление задаёт класс right. -->
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — джаз">
-          <span class="genre-track" aria-hidden="true" data-text="джаз"><span>джаз</span></span>
+          <span class="genre-track marquee" aria-hidden="true">
+            <span class="marquee__track">
+              <span class="marquee__group">джаз</span>
+              <span class="marquee__group">джаз</span>
+            </span>
+          </span>
         </div>
         <div class="genre frame right">
           <input type="checkbox" aria-label="Пауза — рэп">
-          <span class="genre-track" aria-hidden="true" data-text="рэп"><span>рэп</span></span>
+          <span class="genre-track marquee" aria-hidden="true">
+            <span class="marquee__track">
+              <span class="marquee__group">рэп</span>
+              <span class="marquee__group">рэп</span>
+            </span>
+          </span>
         </div>
         <div class="genre frame right">
           <input type="checkbox" aria-label="Пауза — хип хоп">
-          <span class="genre-track" aria-hidden="true" data-text="хип хоп"><span>хип хоп</span></span>
+          <span class="genre-track marquee" aria-hidden="true">
+            <span class="marquee__track">
+              <span class="marquee__group">хип хоп</span>
+              <span class="marquee__group">хип хоп</span>
+            </span>
+          </span>
         </div>
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — фонк">
-          <span class="genre-track" aria-hidden="true" data-text="фонк"><span>фонк</span></span>
+          <span class="genre-track marquee" aria-hidden="true">
+            <span class="marquee__track">
+              <span class="marquee__group">фонк</span>
+              <span class="marquee__group">фонк</span>
+            </span>
+          </span>
         </div>
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — техно">
-          <span class="genre-track" aria-hidden="true" data-text="техно"><span>техно</span></span>
+          <span class="genre-track marquee" aria-hidden="true">
+            <span class="marquee__track">
+              <span class="marquee__group">техно</span>
+              <span class="marquee__group">техно</span>
+            </span>
+          </span>
         </div>
         <div class="genre frame right">
           <input type="checkbox" aria-label="Пауза — рок">
-          <span class="genre-track" aria-hidden="true" data-text="рок"><span>рок</span></span>
+          <span class="genre-track marquee" aria-hidden="true">
+            <span class="marquee__track">
+              <span class="marquee__group">рок</span>
+              <span class="marquee__group">рок</span>
+            </span>
+          </span>
         </div>
         <div class="genre frame">
           <input type="checkbox" aria-label="Пауза — поп">
-          <span class="genre-track" aria-hidden="true" data-text="поп"><span>поп</span></span>
+          <span class="genre-track marquee" aria-hidden="true">
+            <span class="marquee__track">
+              <span class="marquee__group">поп</span>
+              <span class="marquee__group">поп</span>
+            </span>
+          </span>
         </div>
       </div>
       <div class="star-field">
@@ -96,10 +131,11 @@
     </section>
 
     <div class="ticker">
-      <div class="ticker-track">
-        <span>наш сайт www.resonance.ru // забери свою музыкальную карту</span>
-        <span aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
-        <span aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+      <div class="ticker-track marquee">
+        <div class="marquee__track">
+          <span class="marquee__group">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+          <span class="marquee__group" aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+        </div>
       </div>
     </div>
 
@@ -138,10 +174,11 @@
     </picture>
 
     <div class="ticker address">
-      <div class="ticker-track">
-        <span>ваш сервер ждет вас // по адресу ул. Складная 17</span>
-        <span aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
-        <span aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
+      <div class="ticker-track marquee">
+        <div class="marquee__track">
+          <span class="marquee__group">ваш сервер ждет вас // по адресу ул. Складная 17</span>
+          <span class="marquee__group" aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
+        </div>
       </div>
     </div>
 
