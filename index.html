@@ -9,7 +9,10 @@
   <link rel="preload" as="image" type="image/webp" href="assets/dance-mobile.webp" media="(max-width: 599.98px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/dance.webp" media="(min-width: 600px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/morph.gif?v=3" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <link rel="stylesheet" href="styles/responsive.css">
 </head>
 <body>
   <main class="poster" aria-label="Резонанс">
@@ -130,14 +133,13 @@
       </div>
     </section>
 
-    <div class="ticker">
-      <div class="ticker-track marquee">
-        <div class="marquee__track">
-          <span class="marquee__group">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
-          <span class="marquee__group" aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
-        </div>
-      </div>
+  <div class="ticker">
+    <div class="ticker-track">
+        <span>наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+        <span aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
+        <span aria-hidden="true">наш сайт www.resonance.ru // забери свою музыкальную карту</span>
     </div>
+</div>
 
     <picture class="morph frame">
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/morph-still.png">
@@ -173,14 +175,13 @@
       <img src="assets/countdown.gif" width="1351" height="721" alt="Идущий человек, цифры и сервер">
     </picture>
 
-    <div class="ticker address">
-      <div class="ticker-track marquee">
-        <div class="marquee__track">
-          <span class="marquee__group">ваш сервер ждет вас // по адресу ул. Складная 17</span>
-          <span class="marquee__group" aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
-        </div>
-      </div>
+  <div class="ticker address">
+    <div class="ticker-track">
+        <span>ваш сервер ждет вас // по адресу ул. Складная 17</span>
+        <span aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
+        <span aria-hidden="true">ваш сервер ждет вас // по адресу ул. Складная 17</span>
     </div>
+</div>
 
     <footer class="credits frame">
       <div>Студент: Мария Плошихина<br>Куратор: Николай Цветников</div>
