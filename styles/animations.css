@@ -1,0 +1,105 @@
+input:checked ~ .alternate {
+    opacity: 1;
+}
+
+input:checked ~ .original {
+    opacity: 0;
+}
+
+input:checked ~ :is(.big-star, .genre-track) {
+    animation-play-state: paused;
+}
+
+.mood:has(input:checked) {
+    background: white;
+    color: black;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 600px) {
+    input {
+        pointer-events: none;
+    }
+
+    :is(.hero-title, .style-title):hover .alternate {
+        opacity: 1;
+    }
+
+    :is(.hero-title, .style-title):hover .original {
+        opacity: 0;
+    }
+
+    @media not all and (any-pointer: coarse) {
+        .star-field:hover .big-star,
+        .genre:hover .genre-track {
+            animation-play-state: paused;
+        }
+    }
+
+    .mood:hover {
+        background: white;
+        color: black;
+    }
+
+    .mood {
+        cursor: default;
+    }
+}
+
+@media (any-pointer: coarse) {
+    .genre input,
+    .star-field input {
+        pointer-events: auto;
+    }
+}
+
+@keyframes stars {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(calc(-1 * var(--tile)), 0, 0);
+    }
+}
+
+@keyframes marquee {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes pulse {
+    to {
+        transform: scale(5.1);
+    }
+}
+
+/* ИИ: восстановление исходной анимации длинных строк */
+
+.ticker-track > span {
+    animation: ticker-scroll calc(var(--time) * 3) linear infinite;
+    animation-delay: calc(var(--time) * var(--phase));
+}
+
+.ticker-track > span:first-child {
+    --phase: -1.5;
+}
+
+.ticker-track > span:nth-child(2) {
+    --phase: -.5;
+}
+
+.ticker-track > span:last-child {
+    --phase: -2.5;
+}
+
+@keyframes ticker-scroll {
+    from {
+        transform: translateX(150%);
+    }
+    to {
+        transform: translateX(-150%);
+    }
+}

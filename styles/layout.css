@@ -1,0 +1,215 @@
+/* Первый экран и два сменных заголовка */
+.hero {
+  display: grid;
+  grid-template-columns: 949fr 391fr;
+  gap: calc(25 * var(--u));
+  margin-right: calc(-5 * var(--u));
+  height: calc(738 * var(--u));
+  margin-bottom: calc(4 * var(--u));
+}
+.hero-photo { min-width: 0; min-height: 0; }
+.hero-photo picture { width: 100%; height: 100%; }
+.hero-photo img { object-fit: cover; }
+.crowd-switch, .crowd-hint { display: none; }
+.original, .alternate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  pointer-events: none;
+}
+.alternate { opacity: 0; background: white; color: black; }
+.hero-title .original {
+  font-size: calc(130 * var(--u));
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(23 * var(--u)) 0;
+}
+.hero-title .original span:first-child { transform: scaleX(1.035); }
+.hero-title .original span:nth-child(2) { transform: translate(.013em, -.169em) scale(1.018,.91); }
+.hero-title .original span:last-child { transform: scaleX(1.03); }
+.hero-title .alternate {
+  --type-size: 89.174;
+  font-size: calc(var(--type-size) * var(--u));
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  gap: .112em;
+  padding-top: .16em;
+}
+.hero-title .alternate span:first-child { transform: translate(-.012em, .025em); }
+.hero-title .alternate span:last-child { transform: translate(-.01em, -.18em) scaleX(1.015); }
+.and { width: 3.793em; height: 2.175em; }
+.style-title .original span {
+  position: absolute;
+  left: .21em;
+}
+.style-title .original span:nth-child(2) { top: .92em; }
+.style-title .original span:nth-child(3) { top: .92em; left: 3.11em; }
+.style-title .original span:nth-child(4) { top: 1.84em; }
+.style-title .alternate { background: white url("../assets/choose-yourself.png") center / 100% 100% no-repeat; }
+.style-title .alternate span { display: none; }
+
+/* Узор движется ровно на один шаг, поэтому стык не виден. */
+.star-strip {
+  height: var(--strip);
+  background: white;
+  overflow: hidden;
+}
+.star-strip::before {
+  content: "";
+  display: block;
+  width: calc(100% + var(--tile));
+  height: 100%;
+  background: url("../assets/star.svg") repeat-x 0 center / var(--tile) 66.667%;
+  animation: stars var(--stars-time) linear infinite;
+}
+
+/* ИИ: ChatGPT помог адаптировать пример бегущей строки с пары.
+   Две одинаковые группы движутся вместе; после сдвига на 50% цикл повторяется. */
+.marquee {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: marquee var(--time) linear infinite;
+  animation-play-state: inherit;
+}
+.marquee__group {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  white-space: nowrap;
+}
+
+/* Выбор стиля, жанры и пульсирующая звезда */
+.styles {
+  display: grid;
+  grid-template-columns: 550fr 785fr;
+  grid-template-rows: 317.266fr 465.586fr;
+  gap: calc(24.554 * var(--u)) calc(25 * var(--u));
+  height: calc(807.41 * var(--u));
+  margin-top: calc(-.41 * var(--u));
+  grid-template-areas: "title genres" "star genres";
+}
+.style-title { grid-area: title; }
+.star-field {
+  grid-area: star;
+  display: grid;
+  place-items: center;
+  background: white;
+}
+.big-star {
+  width: 19.82%;
+  animation: pulse var(--pulse-time) ease-in-out infinite alternate;
+}
+
+.genres {
+  grid-area: genres;
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  row-gap: calc(25.5377 * var(--u));
+}
+.genre {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  line-height: 1;
+}
+.genre:not(:first-child) { width: 99.6178%; }
+.genre:last-child { justify-self: end; }
+.genre:nth-child(1) { --time: 1.4994s; }
+.genre:nth-child(2) { --time: 1.4202s; }
+.genre:nth-child(3) { --time: 1.6398s; }
+.genre:nth-child(4) { --time: 1.4994s; }
+.genre:nth-child(5) { --time: 1.5192s; }
+.genre:nth-child(6), .genre:nth-child(7) { --time: 1.44s; }
+.genre-track .marquee__track {
+  width: 200%;
+}
+.genre-track .marquee__group {
+  flex: 0 0 50%;
+  justify-content: center;
+}
+.right .marquee__track { animation-direction: reverse; }
+
+/* Текст занимает свою естественную ширину. Отступы у всех разделителей одинаковые. */
+.ticker {
+  --time: var(--website-time);
+  height: var(--strip);
+  background: white;
+  color: black;
+  font-size: var(--small);
+  overflow: hidden;
+}
+.address { --time: var(--address-time); }
+.ticker-track {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.ticker-track > span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: max-content;
+    min-width: 75%;
+    white-space: nowrap;
+}
+
+.ticker-track > span::after {
+    content: "//";
+    margin-inline: .32em;
+}
+
+.morph, .countdown { height: calc(721 * var(--u)); }
+.countdown { background: white; }
+.countdown img { margin-left: .147%; width: 99.338%; }
+
+/* Эмоции */
+.moods { display: grid; }
+.mood-title, .mood, .group-mark { display: grid; place-items: center; }
+.mood-title { height: calc(137 * var(--u)); }
+.mood-row {
+  display: grid;
+  gap: calc(20 * var(--u));
+  height: calc(95 * var(--u));
+  margin-top: calc(19 * var(--u));
+  font-size: var(--small);
+}
+.mood-row:nth-child(2) { grid-template-columns: 210fr 300fr 477fr 313fr; margin-top: calc(18 * var(--u)); }
+.mood-row:nth-child(3) { grid-template-columns: 335fr 530fr 455fr; margin-top: calc(17 * var(--u)); }
+.mood-row:nth-child(4) { grid-template-columns: 305fr 404fr 202fr 389fr; margin-top: calc(21 * var(--u)); }
+.mood { cursor: pointer; transition: background-color .12s, color .12s; }
+
+/* Титры */
+.credits {
+  font-size: var(--small);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: calc(159 * var(--u));
+  padding: 0 calc(23 * var(--u)) 0 calc(38 * var(--u));
+  margin-top: calc(1 * var(--u));
+}
+.group-mark {
+  width: calc(268 * var(--u));
+  height: calc(110 * var(--u));
+  border: calc(7 * var(--u)) solid white;
+  border-radius: 50%;
+  font-size: calc(46 * var(--u));
+  letter-spacing: -.04em;
+}
+

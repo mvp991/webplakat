@@ -1,0 +1,251 @@
+/* Windows, 1920 × 5012 */
+@media (min-width: 1680px) {
+  .poster {
+    --artboard: 1920;
+    --gap: calc(38 * var(--u));
+    --large: calc(105.147 * var(--u));
+    --small: calc(66.667 * var(--u));
+    --strip: calc(104 * var(--u));
+    --tile: calc(93.333 * var(--u));
+    padding: var(--gap) calc(47 * var(--u)) calc(37.6 * var(--u));
+  }
+  .hero {
+    margin-right: 0;
+    height: calc(844 * var(--u));
+    grid-template-columns: 1289fr 504fr;
+    gap: calc(33 * var(--u));
+    margin-bottom: 0;
+  }
+  .hero-photo img { object-position: center top; }
+  .hero-title .original {
+    font-size: calc(165.66 * var(--u));
+    padding: calc(30 * var(--u)) 0 calc(64 * var(--u));
+  }
+  .hero-title .original span:nth-child(2) { transform: translate(.029em, -.018em) scale(1.025,.91); }
+  .hero-title .alternate { --type-size: 114.946; }
+  .styles {
+    --line: calc(8.412 * var(--u));
+    grid-template-columns: 575.286fr 1224.566fr;
+    grid-template-rows: 333.596fr 489.55fr;
+    gap: calc(25.824 * var(--u)) calc(26.154 * var(--u));
+    height: calc(848.97 * var(--u));
+    margin: calc(.75 * var(--u)) 0 calc(.28 * var(--u));
+  }
+  .genres { row-gap: calc(27 * var(--u)); }
+  .genre:not(:first-child) { width: 100%; }
+  .genre:nth-child(2), .genre:last-child { width: 99.6%; justify-self: end; }
+  .morph { height: calc(881 * var(--u)); }
+  .morph img { width: 81.5%; margin-inline: auto; }
+  .moods { --line: calc(10.667 * var(--u)); }
+  .mood-title { height: calc(144 * var(--u)); }
+  .mood-row {
+    height: calc(100 * var(--u));
+    font-size: calc(52.57 * var(--u));
+    gap: calc(26.667 * var(--u));
+  }
+  .mood-row:nth-child(2) { grid-template-columns: 280fr 405fr 644fr 421fr; margin-top: calc(25 * var(--u)); }
+  .mood-row:nth-child(3) { grid-template-columns: 445fr 715.5fr 612fr; margin-top: calc(25 * var(--u)); }
+  .mood-row:nth-child(4) { grid-template-columns: 409fr 545.4fr 272.7fr 523fr; margin-top: calc(26 * var(--u)); }
+  .mood-row:last-child { margin-top: calc(26 * var(--u)); }
+  .countdown { height: calc(902 * var(--u)); margin-top: calc(-1 * var(--u)); }
+  .countdown img { width: 92.56%; margin-inline: auto; }
+  .address { margin: calc(-1 * var(--u)) calc(4 * var(--u)) 0 0; }
+  .credits {
+    --line: calc(10.759 * var(--u));
+    margin: calc(.6 * var(--u)) calc(4 * var(--u)) 0 0;
+    padding: 0 calc(24 * var(--u)) 0 calc(45.43 * var(--u));
+    height: calc(198.8 * var(--u));
+    font-size: calc(67.241 * var(--u));
+  }
+  .group-mark { width: calc(360.412 * var(--u)); height: calc(147.93 * var(--u)); font-size: calc(62 * var(--u)); border-width: calc(9 * var(--u)); }
+}
+
+/* «итог айпад», 768 × 2311. Учитываем и широкие планшеты в альбомной ориентации. */
+@media (min-width: 600px) and (max-width: 1099.98px),
+       (min-width: 1100px) and (max-width: 1376px) and (any-pointer: coarse) {
+  .poster {
+    --artboard: 768;
+    --line: calc(4.267 * var(--u));
+    --large: calc(53.333 * var(--u));
+    --small: calc(26.667 * var(--u));
+    --gap: calc(19 * var(--u));
+    --strip: calc(42 * var(--u));
+    --tile: calc(37.333 * var(--u));
+    padding: calc(24 * var(--u)) calc(21.333 * var(--u)) calc(20.337 * var(--u));
+  }
+  .hero {
+    height: calc(393.6 * var(--u));
+    margin: 0 calc(-1.333 * var(--u)) calc(.4 * var(--u));
+    grid-template-columns: 511.467fr 208.533fr;
+    gap: calc(8 * var(--u));
+  }
+  .hero-title .original { font-size: calc(69.333 * var(--u)); padding: calc(12.27 * var(--u)) 0; }
+  .hero-title .alternate { --type-size: 47.56; }
+  .star-strip { height: calc(41 * var(--u)); margin-inline: calc(-1.333 * var(--u)); }
+  .styles {
+    height: calc(431 * var(--u));
+    grid-template-columns: 293.333fr 419fr;
+    grid-template-rows: 169.209fr 248.312fr;
+    gap: calc(13.479 * var(--u)) calc(11.667 * var(--u));
+    margin: 0 0 0 calc(-.333 * var(--u));
+  }
+  .genres { row-gap: calc(13.55 * var(--u)); }
+  .genre:not(:first-child) { width: 100%; }
+  .ticker:not(.address), .morph { margin-inline: calc(-.333 * var(--u)); }
+  .morph { height: calc(385 * var(--u)); }
+  .moods { margin-top: calc(-.27 * var(--u)); }
+  .mood-title { height: calc(73.067 * var(--u)); }
+  .mood-row { height: calc(50.667 * var(--u)); gap: calc(10.667 * var(--u)); margin-top: calc(10.133 * var(--u)); }
+  .mood-row:nth-child(2) { margin-top: calc(9.6 * var(--u)); }
+  .mood-row:nth-child(3) { margin-top: calc(9.067 * var(--u)); }
+  .mood-row:nth-child(4) { margin-top: calc(11.2 * var(--u)); }
+  .countdown { height: calc(384.533 * var(--u)); margin-top: calc(.2 * var(--u)); }
+  .address { height: calc(41.6 * var(--u)); margin: calc(.2 * var(--u)) calc(.533 * var(--u)) 0 calc(1.067 * var(--u)); }
+  .credits {
+    height: calc(78.933 * var(--u));
+    padding: 0 calc(12.267 * var(--u)) 0 calc(19.2 * var(--u));
+    margin-top: calc(.73 * var(--u));
+  }
+  .group-mark { width: calc(142.933 * var(--u)); height: calc(58.667 * var(--u)); font-size: calc(24.533 * var(--u)); border-width: calc(4 * var(--u)); }
+}
+
+/* iPhone, 390 × 2350 */
+@media (max-width: 599.98px) {
+  .poster {
+    --artboard: 390;
+    --line: calc(2.167 * var(--u));
+    --large: calc(27.083 * var(--u));
+    --small: calc(13.542 * var(--u));
+    --gap: calc(12 * var(--u));
+    --strip: calc(21 * var(--u));
+    --tile: calc(19.2 * var(--u));
+    padding: calc(13 * var(--u)) calc(10 * var(--u));
+  }
+  .star-strip::before { background-size: var(--tile) 58%; }
+  .hero, .styles {
+    height: auto;
+    margin: 0;
+    gap: var(--gap);
+    grid-template-columns: 100%;
+  }
+  .hero { grid-template-rows: repeat(2, calc(372 * var(--u))); }
+  .hero-title .original {
+    padding: 0 0 calc(11 * var(--u));
+    font-size: calc(83.24 * var(--u));
+  }
+  .hero-title .original span:first-child {
+    font-size: calc(78.689 * var(--u));
+    transform: translate(.04em, -.015em) scaleX(1.035);
+  }
+  .hero-title .original span:nth-child(2) { transform: translate(-.01em, -.078em) scale(1.02,.9); }
+  .hero-title .original span:last-child { transform: translate(.038em,.04em) scaleX(1.03); }
+  .hero-title .alternate { --type-size: 56.85; }
+  .styles {
+    grid-template-areas: "title" "genres" "star";
+    grid-template-rows: calc(111 * var(--u)) calc(300 * var(--u)) calc(376 * var(--u));
+    row-gap: calc(8 * var(--u));
+  }
+  .style-title .original span { left: calc(5 * var(--u)); top: calc(2 * var(--u)); }
+  .style-title .original span:nth-child(2) { top: calc(40 * var(--u)); left: calc(139 * var(--u)); }
+  .style-title .original span:nth-child(3) { top: calc(39 * var(--u)); left: calc(211.69 * var(--u)); }
+  .style-title .original span:nth-child(4) { top: calc(71 * var(--u)); left: calc(285 * var(--u)); }
+  .style-title .alternate { background: white; }
+  .style-title .alternate span {
+    display: block;
+    position: absolute;
+    top: calc(-6 * var(--u));
+    left: calc(7 * var(--u));
+    font-size: calc(40.336 * var(--u));
+  }
+  /* Фрагмент с «СЕБЯ» из исходной плашки расположен справа от «выбери». */
+  .style-title .alternate span:last-child {
+    left: calc(176 * var(--u));
+    top: calc(6 * var(--u));
+    width: calc(172.227 * var(--u));
+    height: calc(99.047 * var(--u));
+    font-size: 0;
+    background: url("../assets/choose-yourself.png") 20.3% 82.4% / 128.81% 173.37% no-repeat;
+  }
+  .style-title .alternate span:last-child::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 1.65%;
+    background: white;
+  }
+  .genres { gap: calc(8 * var(--u)); }
+  .genre:not(:first-child) { width: 100%; }
+  .star-field { margin-top: calc(4 * var(--u)); }
+  .morph, .countdown { height: calc(200 * var(--u)); }
+  .mood-title { height: calc(37 * var(--u)); }
+  .mood-row { gap: calc(6 * var(--u)); height: calc(26 * var(--u)); margin-top: calc(5 * var(--u)); }
+  .mood-row:nth-child(2) { grid-template-columns: 57fr 82fr 129fr 85fr; margin-top: calc(5 * var(--u)); }
+  .mood-row:nth-child(3) { grid-template-columns: 91fr 144fr 124fr; margin-top: calc(4 * var(--u)); }
+  .mood-row:nth-child(4) { grid-template-columns: 83fr 109fr 58fr 106fr; margin-top: calc(6 * var(--u)); }
+  .credits {
+    height: calc(45 * var(--u));
+    margin-top: 0;
+    padding: 0 calc(8 * var(--u)) 0 calc(11.35 * var(--u));
+  }
+  .group-mark {
+    width: calc(72.583 * var(--u));
+    height: calc(29.792 * var(--u));
+    font-size: calc(12.46 * var(--u));
+    border-width: calc(2 * var(--u));
+  }
+}
+
+/* При уменьшении движения первый кадр можно запустить вручную. */
+@media (prefers-reduced-motion: reduce) {
+  .crowd-switch { display: block; pointer-events: auto; }
+  .crowd-hint {
+    display: block;
+    position: absolute;
+    bottom: calc(3 * var(--line));
+    left: calc(3 * var(--line));
+    background: white;
+    color: black;
+    padding: .36em .65em;
+    font-size: clamp(14px, var(--small), 24px);
+    pointer-events: none;
+  }
+  .crowd-hint::before { content: "Включить анимацию"; }
+  .crowd-switch:checked ~ .crowd-hint::before { content: "Остановить"; }
+  .crowd-switch:checked + picture { background: black url("../assets/dance.webp") center / cover no-repeat; }
+  .crowd-switch:checked + picture img { visibility: hidden; }
+  @media (max-width: 599.98px) {
+    .crowd-switch:checked + picture { background-image: url("assets/dance-mobile.webp"); }
+  }
+  @media (min-width: 1680px) {
+    .crowd-switch:checked + picture { background-position: center top; }
+  }
+
+  .star-strip::before, .marquee__track, .big-star { animation: none; }
+  .marquee__group:not(:first-child),
+  .ticker-track .marquee__group::after { display: none; }
+  .marquee .marquee__track {
+    width: 100%;
+    min-width: 0;
+  }
+  .marquee .marquee__group {
+    flex: 0 0 100%;
+    justify-content: center;
+  }
+  .mood { transition: none; }
+  .ticker-track .marquee__group { font-size: .83em; }
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track > span {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+        font-size: .83em;
+    }
+
+    .ticker-track > span:not(:first-child),
+    .ticker-track > span::after {
+        display: none;
+    }
+}
+}
