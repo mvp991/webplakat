@@ -142,15 +142,16 @@ input {
   to { transform: translate3d(calc(-1 * var(--tile)), 0, 0); }
 }
 
-/* Три повтора идут с интервалом в одну длину текста.
-   Каждый возвращается на старт только за границами видимой области. */
+/* Три повтора (у жанров — текст и две CSS-копии) идут с интервалом
+   в одну длину текста. Каждый возвращается за границами видимой области. */
 .ticker-track, .genre-track {
   position: relative;
   overflow: hidden;
   width: 100%;
   height: 100%;
 }
-.ticker-track > span, .genre-track > span {
+.ticker-track > span, .genre-track > span,
+.genre-track::before, .genre-track::after {
   position: absolute;
   top: 0;
   left: 0;
@@ -162,9 +163,9 @@ input {
   animation-delay: calc(var(--time) * var(--phase));
   animation-play-state: inherit;
 }
-:is(.ticker-track, .genre-track) > span:first-child { --phase: -1.5; }
-:is(.ticker-track, .genre-track) > span:nth-child(2) { --phase: -.5; }
-:is(.ticker-track, .genre-track) > span:last-child { --phase: -2.5; }
+.ticker-track > span:first-child, .genre-track > span { --phase: -1.5; }
+.ticker-track > span:nth-child(2), .genre-track::before { --phase: -.5; }
+.ticker-track > span:last-child, .genre-track::after { --phase: -2.5; }
 @keyframes scroll-past {
   from { transform: translateX(150%); }
   to   { transform: translateX(-150%); }
@@ -212,11 +213,14 @@ input {
 .genre:nth-child(4) { --time: 1.4994s; }
 .genre:nth-child(5) { --time: 1.5192s; }
 .genre:nth-child(6), .genre:nth-child(7) { --time: 1.44s; }
-.genre-track > span {
+.genre-track > span, .genre-track::before, .genre-track::after {
   width: 100%;
   justify-content: center;
 }
-.right .genre-track > span { animation-direction: reverse; }
+/* ИИ: ChatGPT заменил два повторяющихся тега на CSS-копии текста из data-text. */
+.genre-track::before, .genre-track::after { content: attr(data-text); }
+.right .genre-track > span,
+.right .genre-track::before, .right .genre-track::after { animation-direction: reverse; }
 
 /* Текст занимает свою естественную ширину. Отступы у всех разделителей одинаковые. */
 .ticker {
@@ -522,9 +526,11 @@ input:checked ~ :is(.big-star, .genre-track) { animation-play-state: paused; }
     .crowd-switch:checked + picture { background-position: center top; }
   }
 
-  .star-strip::before, :is(.ticker-track, .genre-track) > span, .big-star { animation: none; }
-  :is(.ticker-track, .genre-track) > span:not(:first-child),
-  .ticker-track > span::after { display: none; }
+  .star-strip::before, :is(.ticker-track, .genre-track) > span, .big-star,
+  .genre-track::before, .genre-track::after { animation: none; }
+  .ticker-track > span:not(:first-child),
+  .ticker-track > span::after,
+  .genre-track::before, .genre-track::after { display: none; }
   .mood { transition: none; }
   .ticker-track > span {
     width: 100%;
